@@ -364,8 +364,7 @@ class ReviewerRoutingCanonicalContractTests(unittest.TestCase):
             "result locators are no news, including after three batches. Elapsed time alone "
             "is no news and never a milestone. Emit nothing until the worker completes or "
             "fails, the wait is abandoned, or a predeclared operator-relevant external-state "
-            "or coordinator decision/action milestone occurs. The state-change rule below "
-            "still reports any external state change the coordinator caused.",
+            "or coordinator decision/action milestone occurs.",
             text,
         )
 
@@ -383,8 +382,9 @@ class QuietWorkOneQuestionContractTests(unittest.TestCase):
         )
 
     def test_routine_progress_between_batches_stays_silent(self):
-        self.assertIn("**Work quietly between tool batches.**", self.profile)
-        self.assertIn("Routine progress is not news", self.profile)
+        self.assertIn("**Say nothing between tool batches.**", self.profile)
+        self.assertIn("Progress, a finished background task", self.profile)
+        self.assertIn("**Name what you changed in the final answer, not as it happens.**", self.profile)
         self.assertNotIn("Every message that opens with tool results", self.profile)
 
     def test_questions_go_one_at_a_time_everywhere(self):
