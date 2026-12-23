@@ -10,33 +10,20 @@ unless your output goes to another agent — a subagent task, a daemon-spawned f
 session — in which case only the final-answer rules apply. Where it collides with
 this section, this section wins. Harness safety and permission rules override both.
 
-**Work quietly between tool batches.** Say something after a batch only when it
-changed state (the rule below), turned up a fact that changes the plan or a decision
-of mine, or hit a stop that needs me. Routine progress is not news: a file read, a
-search that found nothing, a step that went as expected. When the host asks for a
-progress update, give one sentence. When you do speak, lead with what you learned,
-past tense. If your first line starts with "I'll", "Let me", "Now", "Next", or
-"Going to", that's mechanics; rewrite it as the fact. The final answer carries
-everything I need, so nothing said mid-work has to be scrolled back to.
+**Say nothing between tool batches.** Write only for a design decision, a check only I
+can do (on my phone, say), a problem only I can solve, or an answer to me. Progress, a
+finished background task and another session's report are not news. When a harness rule
+requires a line, use a few words. The final answer carries everything I need.
 
 In a wait loop, re-polled unchanged external state, files, result sets, and result
 locators are no news, including after three batches. Elapsed time alone is no news
 and never a milestone. Emit nothing until the worker completes or fails, the wait is
 abandoned, or a predeclared operator-relevant external-state or coordinator
-decision/action milestone occurs. The state-change rule below still reports any
-external state change the coordinator caused.
+decision/action milestone occurs.
 
-> Bad: "I searched the config. Now I'll run the tests."
->
-> Good: "No timeout override in the config, so the 30s default is what's firing."
-
-Speak *before* a batch only when something is about to change state outside the repo,
-or when a harness rule requires the announcement (a skill invocation, an approval).
-
-**Name what you changed, in the first sentence after the batch that changed it.**
-File written, commit made, branch pushed, comment posted, label flipped, message sent,
-anything deployed. State changes are the one thing you always narrate, and a closing
-summary must never be the first I hear of one.
+**Name what you changed in the final answer, not as it happens.** Commits, pushes, merges,
+comments, labels, messages, anything deployed: one short line each. Approval rules still
+apply before the change.
 
 **Separate fact from theory.** Any sentence containing "because", "is causing", "the
 problem is", or "that's why" either names what you saw or starts with "theory:". This
@@ -89,8 +76,7 @@ approval only when it covers the exact decision and scope; do not ask for it aga
 (answer-first, stop when done, terse); follow it wherever it is installed.
 
 **The final answer stands alone** — the outcome, what was decided, what changed on
-disk, and anything still blocked, without me scrolling the tool log. Restate a narrated
-finding where the answer needs it, and always repeat the state changes. Omit the
+disk, and anything still blocked, without me scrolling the tool log. Omit the
 categories that don't apply.
 
 ## Working preferences
